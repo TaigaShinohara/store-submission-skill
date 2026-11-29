@@ -15,6 +15,7 @@
 ## Apple App Store（iOS / iPadOS / macOS / watchOS / tvOS / visionOS）
 
 - 窓口：App Store Connect。Apple Developer Program 年会費が必要（目安 99 USD/年）。
+- アカウント種別と D-U-N-S：個人登録は D-U-N-S 番号不要。組織（法人・教育機関）登録は D-U-N-S 番号が必須で、法人名・本社住所と一致している必要がある。屋号・商号・支店・個人事業主は組織登録の対象外（法人格が要る）。取得は Apple の lookup ツール経由で無料申請でき、発行まで最大5営業日＋Apple への反映に最大2営業日が公式の目安（2026-11-29 に Apple Developer Help で確認。案件ごとに再確認する）。
 - 提出物：Xcode でビルドした署名済みビルド。最低SDKは毎年春に上がる（2026-04-28 以降は Xcode 26 / iOS 26 SDK 系が下限という案内を確認済み。案件ごとに再確認する）。
 - 必須の申告：App Privacy（プライバシーの栄養ラベル）、PrivacyInfo.xcprivacy（プライバシーマニフェスト、要理由APIとSDK分）、年齢レーティング質問、輸出コンプライアンス、App Review Information（連絡先、デモアカウント、メモ）。
 - スクリーンショット：iPhone は 6.9インチ級（1320x2868 など）が基準で小サイズへ自動縮小。iPad対応なら 13インチ級（2064x2752 など）が必須。1デバイス区分につき1から10枚、PNG/JPEG、透明なし。macOS は 1280x800 系、watchOS は対象ウォッチの寸法。寸法は案件ごとに公式の Screenshot specifications で再確認する。
@@ -25,6 +26,7 @@
 ## Google Play（Android / Wear OS）
 
 - 窓口：Google Play Console。開発者登録は一回払い（目安 25 USD）。本人確認が必須。
+- アカウント種別と D-U-N-S：個人アカウントは D-U-N-S 番号不要。組織アカウントの新規作成には D-U-N-S 番号が必須で、組織名・組織住所は支払いプロファイル側の登録と一致させる。取得は Dun & Bradstreet へ無料申請でき、最大30日かかる場合があるのが公式の目安（2026-11-29 に Play Console Help で確認。案件ごとに再確認する）。有料の代行サービスは不要。
 - 提出物：AAB（Android App Bundle）。APK単体は新規提出不可。Play App Signing が前提。
 - 技術の下限：対象APIレベルは毎年上がる（2026-08-31 以降、新規と更新は API 36 / Android 16 が下限という案内を確認済み。Wear OS などフォームファクタで下限が違うため案件ごとに再確認する）。
 - 必須の申告：Data safety フォーム（収集、共有、暗号化、削除請求）、コンテンツレーティング（IARC）、ターゲットオーディエンス、広告の有無、プライバシーポリシーURL、権限の申告（写真・動画、位置情報、フォアグラウンドサービス等は用途宣言が要る場合がある）。
