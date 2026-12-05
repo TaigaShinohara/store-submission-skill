@@ -1,4 +1,4 @@
 interface:
   display_name: "ストア素材パック作成"
   short_description: "ストア掲載の素材を1つのパックに揃えて検証する"
-  default_prompt: "$store_listing_pack を使って進めて。"
+  default_prompt: "$store-listing-assets-skill を使って進めて。"

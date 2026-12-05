@@ -40,6 +40,6 @@
 
 ## 5. 後続スキルへの入力
 
-- [ ] 素材パック用リストを store_listing_pack へ渡した
-- [ ] 提出実行用リスト（ログイン、権限、支払い、本人の判断が要る場面）を store_submission_ops へ渡した
+- [ ] 素材パック用リストを store-listing-assets-skill へ渡した
+- [ ] 提出実行用リスト（ログイン、権限、支払い、本人の判断が要る場面）を store-submission-workflow-skill へ渡した
 - [ ] 開発者でないと直せない項目に、手順と完了条件を付けた

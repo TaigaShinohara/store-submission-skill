@@ -32,6 +32,6 @@
 （読めなかったもの、確認できなかったもの、確認方法）
 
 ## 7. 後続への入力リスト
-### 素材パック用（store_listing_pack）
-### 提出実行用（store_submission_ops：ログイン、権限、支払い、本人の判断が要る場面）
+### 素材パック用（store-listing-assets-skill）
+### 提出実行用（store-submission-workflow-skill：ログイン、権限、支払い、本人の判断が要る場面）
 ```

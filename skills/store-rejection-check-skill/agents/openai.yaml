@@ -1,4 +1,4 @@
 interface:
   display_name: "拒審パターンチェック（公開版）"
   short_description: "App Store / Google Play の審査落ちの芽を事前に点検"
-  default_prompt: "$store_rejection_checklist を使って進めて。"
+  default_prompt: "$store-rejection-check-skill を使って進めて。"

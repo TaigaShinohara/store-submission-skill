@@ -9,10 +9,10 @@ import unittest
 try:
     from PIL import Image
 except ImportError:  # pragma: no cover
-    raise SystemExit("Pillow is required: pip install -r skills/store_listing_pack/scripts/requirements.txt")
+    raise SystemExit("Pillow is required: pip install -r skills/store-listing-assets-skill/scripts/requirements.txt")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS = os.path.join(ROOT, "skills", "store_listing_pack", "scripts")
+SCRIPTS = os.path.join(ROOT, "skills", "store-listing-assets-skill", "scripts")
 
 
 def load(name):

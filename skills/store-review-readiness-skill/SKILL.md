@@ -1,5 +1,5 @@
 ---
-name: store_review_readiness
+name: store-review-readiness-skill
 description: アプリや拡張機能を App Store・Google Play・Chrome Web Store・Microsoft Store などへ出す前の審査準備スキル。「ストアに出したい」「審査に通したい」「申請の準備をして」「何が足りないか調べて」と言われたときに使う。公式要件をその場で調べ直し、アカウント・規約・プライバシー・権限・課金・年齢レーティング・技術要件の不足を洗い出し、審査準備レポートと後続スキルへの入力リストを作る。3点セットの1番目。
 ---
 
@@ -8,7 +8,7 @@ description: アプリや拡張機能を App Store・Google Play・Chrome Web St
 ## 概要
 
 - ストアに出す前の下準備専用スキル。成果物は2つだけ。審査準備レポート（ストア別の判定と不足一覧。形は [レポート雛形](references/report-template.md)）と、後続2スキルへの入力リスト。
-- 順番は固定。① このスキルで要件と不足を洗い出す → ② `store_listing_pack` で素材パックを揃える → ③ `store_submission_ops` で提出する。
+- 順番は固定。① このスキルで要件と不足を洗い出す → ② `store-listing-assets-skill` で素材パックを揃える → ③ `store-submission-workflow-skill` で提出する。
 - 要件の行（マトリクス）が整っているストア：Apple App Store、Google Play、Chrome Web Store、Microsoft Store。それ以外（Firefox Add-ons、Edge Add-ons、Samsung Galaxy Store、Amazon Appstore、Steam など）は、先に [ストア別要件マトリクス](references/store-matrix.md) へそのストアの行を追加してから判定する。行がないストアを他ストアの要件で代用しない。
 
 ## 連携と自動継続
@@ -17,7 +17,7 @@ description: アプリや拡張機能を App Store・Google Play・Chrome Web St
 - 開始時に依頼を分類する。
   - 通し依頼：「ストアに出して」「申請して」「公開まで」など、提出や公開まで含む。
   - 段階依頼：「何が足りないか調べて」「審査準備だけ」「素材だけ」など、範囲が明示されている。
-- 通し依頼：レポートで終わらず、入力リストを渡して `store_listing_pack` → `store_submission_ops` の順に `SKILL.md` を読んで続行する。止まるのは `store_submission_ops` の承認ゲートと、利用者や開発者でないと解消できない不足だけ。段階をまたぐたびに、移った先を報告に残す。
+- 通し依頼：レポートで終わらず、入力リストを渡して `store-listing-assets-skill` → `store-submission-workflow-skill` の順に `SKILL.md` を読んで続行する。止まるのは `store-submission-workflow-skill` の承認ゲートと、利用者や開発者でないと解消できない不足だけ。段階をまたぐたびに、移った先を報告に残す。
 - 段階依頼：その段階の成果物を渡して止まり、次の段階は「次の一手」として提示する。
 - 分類が判断できない場合：調査と素材作成までは進めてよいが、ストアのアカウントに触れる作業（ログイン、下書き作成、入力）の前に、1回だけ「どこまで進めるか」を確認する。
 - アプリ本体のコード修正はこのスキルでしない。直す場所、理由、直し方をレポートに書き、開発者の作業として切り分ける。
@@ -27,7 +27,7 @@ description: アプリや拡張機能を App Store・Google Play・Chrome Web St
 - 要件の数字（SDK下限、対象API、手数料、画面寸法、文字数上限など）を記憶で書かない。その作業の中で公式ドキュメントを開いて確認し、確認日と出典URLをレポートに残す。過去案件の数字を流用しない。
 - 情報源の優先順位は ① 実際の画面・フォーム → ② 公式ドキュメント → ③ このリポジトリの references と第三者データ。食い違いは上位を採用し、食い違った事実を記録する（他スキルもこの順に従う）。
 - 「審査に通る」と推測で言わない。判定は「提出可能」「直せば提出可能」「未確認」の3つだけで、根拠（実物確認／公式要件との照合／人間の動作確認）を添える。
-- 秘密情報と鍵類はレポートにもパックにも書かない。有無と保管場所の確認までを行い、不足は「本人が手順書で実施する項目」として `store_submission_ops` へ渡す。全文は [秘密情報と鍵の扱い](../store_submission_ops/references/secrets-and-keys.md)。
+- 秘密情報と鍵類はレポートにもパックにも書かない。有無と保管場所の確認までを行い、不足は「本人が手順書で実施する項目」として `store-submission-workflow-skill` へ渡す。全文は [秘密情報と鍵の扱い](../store-submission-workflow-skill/references/secrets-and-keys.md)。
 - 支払い、開発者登録の完了、規約への同意、提出ボタンは実行せず、必要な場面を特定して手順書側へ渡す。
 
 ## 始める前にアプリの実態を読む
@@ -52,7 +52,7 @@ description: アプリや拡張機能を App Store・Google Play・Chrome Web St
 
 - [リジェクト頻出パターン](references/rejection-patterns.md) と照らし、当てはまるものを全て挙げる。特に毎回確認する：実態と申告の不一致／最小機能の不足とWebの包み直し／ログイン必須なのに審査用アカウントがない／クラッシュ・ダミー文言・リンク切れ／外部決済への誘導／権限の過剰要求。
 - 当てはまった項目を「提出前に必須で直す」「提出はできるが落ちる確率が高い」「審査員の質問で止まる恐れがある」に分ける。
-- App Store / Google Play で深く点検したいときは、補助の `store_rejection_checklist` を使ってよい（任意）。
+- App Store / Google Play で深く点検したいときは、補助の `store-rejection-check-skill` を使ってよい（任意）。
 
 ## 下準備と調整を計画する
 
@@ -63,7 +63,7 @@ description: アプリや拡張機能を App Store・Google Play・Chrome Web St
   3. 申告の実態合わせ（データの棚卸し、プライバシー申告の下書き、権限の理由文）
   4. 審査の再現性（デモアカウント、審査用メモ、代替手順）
   5. ストアページの下書き材料（素材パック側の入力リストへ）
-- 開発者でないと直せない項目は、その場で手順と完了条件を書く。`store_submission_ops` の手順書へそのまま転記できる粒度にする。
+- 開発者でないと直せない項目は、その場で手順と完了条件を書く。`store-submission-workflow-skill` の手順書へそのまま転記できる粒度にする。
 
 ## 成果物を渡す
 
@@ -73,4 +73,4 @@ description: アプリや拡張機能を App Store・Google Play・Chrome Web St
 
 ## 関連スキル
 
-- 素材を揃える段階：`store_listing_pack`／提出する段階：`store_submission_ops`／パターン照合を深くする補助：`store_rejection_checklist`。
+- 素材を揃える段階：`store-listing-assets-skill`／提出する段階：`store-submission-workflow-skill`／パターン照合を深くする補助：`store-rejection-check-skill`。

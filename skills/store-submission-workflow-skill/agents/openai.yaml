@@ -1,4 +1,4 @@
 interface:
   display_name: "ストア提出実行"
   short_description: "素材パックでストア提出を進め、手順書とリジェクト対応まで追う"
-  default_prompt: "$store_submission_ops を使って進めて。"
+  default_prompt: "$store-submission-workflow-skill を使って進めて。"
