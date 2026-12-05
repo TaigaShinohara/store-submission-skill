@@ -19,8 +19,8 @@ def read(p):
 class RepoLint(unittest.TestCase):
     def test_four_skills(self):
         self.assertEqual([os.path.basename(s) for s in SKILLS],
-                         ["store_listing_pack", "store_rejection_checklist",
-                          "store_review_readiness", "store_submission_ops"])
+                         ["store-listing-assets-skill", "store-rejection-check-skill",
+                          "store-review-readiness-skill", "store-submission-workflow-skill"])
 
     def test_frontmatter(self):
         for s in SKILLS:

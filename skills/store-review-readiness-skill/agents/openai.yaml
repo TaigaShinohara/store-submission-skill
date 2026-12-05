@@ -1,4 +1,4 @@
 interface:
   display_name: "ストア審査準備"
   short_description: "ストア提出前の要件調べと不足の洗い出し"
-  default_prompt: "$store_review_readiness を使って進めて。"
+  default_prompt: "$store-review-readiness-skill を使って進めて。"

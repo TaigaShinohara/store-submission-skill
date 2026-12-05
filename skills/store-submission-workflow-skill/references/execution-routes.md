@@ -36,7 +36,7 @@
 - C に切り分けるもの：開発者登録と本人確認、MSIX のパッケージングと署名設定、WACK 等のローカル検証。
 - 注意：初回提出は Partner Center で行う前提の案内がある。自動化だけで初回を済ませようとしない。
 
-### 未整備のストア（先に store_review_readiness のマトリクスへ行を追加する）
+### 未整備のストア（先に store-review-readiness-skill のマトリクスへ行を追加する）
 
 - Firefox Add-ons、Edge Add-ons、Samsung Galaxy Store、Amazon Appstore、Steam、直接配布（自サイト、GitHub Releases 等）。
 - 行を作る前に提出を始めない。Chrome 版などの流用可否は、そのストアの行を作ってから項目ごとに判断する。直接配布は、署名と公証（macOS）、署名（Windows）など OS 側の要件を別途判定する。
