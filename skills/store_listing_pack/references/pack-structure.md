@@ -1,6 +1,6 @@
 # パック構成（固定）
 
-置き場所の既定：`~/workspace/store-packs/<app-slug>/<version>/`
+置き場所の既定：`./store-packs/<app-slug>/<version>/`（`scaffold_pack.py --out` で変更できる。秘密情報を含まないが、公開リポジトリには置かない）
 提出先ごとにフォルダを増やさない。ストア別の差分は中の `by-store/` で持つ。
 
 ```
@@ -10,7 +10,7 @@
   01_copy/
     master-copy.md              マスター原稿（名前、短文、長文、キーワード、更新内容）
     by-store/
-      apple.md / google-play.md / chrome-web-store.md / microsoft-store.md ...
+      apple.<lang>.md / google-play.<lang>.md / chrome-web-store.<lang>.md / microsoft-store.<lang>.md ...
   02_images/
     icon/                       正本アイコンと各サイズ書き出し
     screenshots/<store>/<device>/   実画面スクリーンショット
@@ -41,7 +41,7 @@
 - developer_display_name、category、price_model（free / paid / iap / subscription / ads）
 - support_email、support_url、privacy_policy_url、website_url
 - target_stores（ストア名、登録IDやアプリIDへの参照、状態）
-- default_language と対応言語
+- default_language と対応言語（languages）
 - updated_at、pack_owner
 
 値は秘密情報にしない。ID は提出に必要な公開・管理IDのみとし、鍵やトークンは書かない。

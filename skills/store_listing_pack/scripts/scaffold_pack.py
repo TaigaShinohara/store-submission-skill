@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
-"""Scaffold a store listing pack folder. Never overwrites existing files."""
-import argparse, os, sys
+"""Scaffold a store listing pack folder. Never overwrites existing files.
+
+Usage: scaffold_pack.py <slug> <version> [--out DIR]
+slug / version: letters, digits, '.', '_', '-' only (no path separators).
+"""
+import argparse
+import os
+import re
+import sys
+
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 DIRS = [
     "01_copy/by-store", "02_images/icon", "02_images/screenshots",
@@ -9,7 +18,12 @@ DIRS = [
 ]
 FILES = {
     "README.md": "# Store pack\n\n対象ストアと完成状態は 07_submission/pack-status.md を見る。\n",
-    "00_manifest.yaml": "app_name: \"\"\napp_slug: \"{slug}\"\nversion: \"{version}\"\nbuild_number: \"\"\ndeveloper_display_name: \"\"\ncategory: \"\"\nprice_model: \"\"\nsupport_email: \"\"\nsupport_url: \"\"\nprivacy_policy_url: \"\"\nwebsite_url: \"\"\ntarget_stores: []\ndefault_language: \"ja\"\nupdated_at: \"\"\npack_owner: \"\"\n",
+    "00_manifest.yaml": (
+        'app_name: ""\napp_slug: "@SLUG@"\nversion: "@VERSION@"\nbuild_number: ""\n'
+        'developer_display_name: ""\ncategory: ""\nprice_model: ""\nsupport_email: ""\n'
+        'support_url: ""\nprivacy_policy_url: ""\nwebsite_url: ""\ntarget_stores: []\n'
+        'default_language: "ja"\nlanguages: ["ja"]\nupdated_at: ""\npack_owner: ""\n'
+    ),
     "01_copy/master-copy.md": "# マスター原稿\n\n## アプリ名\n\n## 短い紹介（1文）\n\n## 機能（実態のみ、3から5点）\n\n## 詳しい説明\n\n## キーワード候補\n\n## 更新内容\n",
     "03_legal/privacy-policy.md": "# プライバシーポリシー（公開文面の正本）\n\n公開URLは 00_manifest.yaml に書く。\n",
     "03_legal/support.md": "# サポート\n\n連絡先と窓口の文面を書く。実際に届くものだけを使う。\n",
@@ -26,11 +40,17 @@ FILES = {
     "07_submission/store-checklist.md": "# ストア別提出チェック\n\nstore_submission_ops が更新する。\n",
 }
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("slug"); p.add_argument("version")
-    p.add_argument("--out", default=os.path.expanduser("~/workspace/store-packs"))
-    a = p.parse_args()
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("slug")
+    p.add_argument("version")
+    p.add_argument("--out", default=os.path.join(".", "store-packs"))
+    a = p.parse_args(argv)
+    for label, value in (("slug", a.slug), ("version", a.version)):
+        if not NAME_RE.match(value):
+            print(f"ERROR invalid {label}: {value!r} (letters, digits, '.', '_', '-' only)")
+            return 2
     root = os.path.join(a.out, a.slug, a.version)
     created, skipped = [], []
     for d in DIRS:
@@ -39,14 +59,18 @@ def main():
         path = os.path.join(root, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         if os.path.exists(path):
-            skipped.append(rel); continue
+            skipped.append(rel)
+            continue
+        text = body.replace("@SLUG@", a.slug).replace("@VERSION@", a.version)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(body.format(slug=a.slug, version=a.version))
+            f.write(text)
         created.append(rel)
     print(f"pack: {root}")
     print(f"created: {len(created)}  skipped(existing): {len(skipped)}")
-    for s in skipped: print(f"  skipped {s}")
+    for s in skipped:
+        print(f"  skipped {s}")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

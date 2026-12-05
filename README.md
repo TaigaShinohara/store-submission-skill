@@ -2,7 +2,14 @@
 
 アプリを各種ストアへ出すための、3点セットのスキル集です。準備、素材、提出を別スキルに分け、セットで使います。
 
-対応ストア：Apple App Store（iOS / iPadOS / macOS / watchOS / tvOS / visionOS）、Google Play（Android / Wear OS）、Chrome Web Store、Microsoft Store（Windows）、Firefox Add-ons、Microsoft Edge Add-ons、Samsung Galaxy Store、Amazon Appstore、Steam など。新規ストアは同じ型で追加できます。
+## 対応ストア
+
+| 状態 | ストア |
+| --- | --- |
+| 整備済み（要件マトリクス・素材仕様・提出経路あり） | Apple App Store（iOS / iPadOS / macOS / watchOS / tvOS / visionOS）、Google Play（Android / Wear OS）、Chrome Web Store、Microsoft Store（Windows） |
+| 未整備（観点のメモのみ。使う前にマトリクスへ行を追加する） | Firefox Add-ons、Microsoft Edge Add-ons、Samsung Galaxy Store、Amazon Appstore、Steam、直接配布 |
+
+未整備のストアは、`store_review_readiness/references/store-matrix.md` に行を追加してから判定します。他ストアの要件での代用はしません。
 
 ## 3つのスキル
 
@@ -33,15 +40,18 @@
 | 実態と申告を一致させる | プライバシー申告、権限の理由、説明文、スクリーンショットは実際のアプリの動作に基づく。実画面でないスクリーンショットは使わない |
 | 素材は正本1つ | 文案はマスター原稿1本からストア別に文字数だけ変換する。パックは提出先ごとに複製しない |
 | 秘密情報を入れない | パスワード、APIキー、署名鍵、デモアカウントの実値はパックやレポートに書かず、保管場所への参照だけを書く |
-| 鍵は扱わない | 署名鍵、キーストア、証明書の秘密鍵、APIキー、サービスアカウント鍵など GitHub に上げられないものはスキルの範囲外。生成も保管もせず、手順書に含めて本人が自分の環境で実施する |
-| 不可逆な操作で止まる | 提出確定、支払い、規約同意、公開中の削除や価格変更は、利用者の明示承認なしに実行しない |
+| 鍵は扱わない | 署名鍵、証明書の秘密鍵、APIキー、サービスアカウント鍵、パスワード、認証コードは、AIが書かない・受け取らない・読まない・使わない。値が会話やログに入ると漏えいの経路になるため。作業は手順書で本人が自分の環境で実施する（[全文](skills/store_submission_ops/references/secrets-and-keys.md)） |
+| 不可逆な操作で止まる | 提出確定、支払い、規約同意、申告（プライバシー、年齢レーティング等）の確定、公開中の削除や価格変更は、利用者の明示承認なしに実行しない |
+| 情報源の優先順位 | 実際の画面・フォーム → 公式ドキュメント → このリポジトリの references と第三者データ。食い違いは上位を採用して記録する |
 
 ## インストール
 
-このリポジトリを取得し、使いたいスキルのフォルダをスキルディレクトリへコピーしてください。3点セットは3つとも入れることを推奨します（連携は3つ揃っている前提で書かれています）。補助スキルの `store_rejection_checklist` は任意で追加してください（別途、出典元からのデータ取得が必要です）。
+このリポジトリを取得し、使いたいスキルのフォルダ（`skills/<name>/`）をスキルディレクトリへコピーします。3点セットは3つとも入れることを推奨します（連携は3つ揃っている前提です）。`store_rejection_checklist` は任意です。
 
-- Codex の場合は通常 `~/.codex/skills/` へコピーします。`SKILL.md` 冒頭の frontmatter（name / description）が登録情報になります。呼び出し名はフォルダ名と同じです。
-- Muse の場合は `~/workspace/custom-skills/` へコピーします。Muse 側ではメタデータを `skill.yaml` が担うため、取り込み時に frontmatter を外します。本文の内容は同一に保ちます（運用側の固有名詞表記など、配布形で汎用表記に置き換えた箇所を除く）。
+- Codex：通常 `~/.codex/skills/`。
+- Claude Code：`~/.claude/skills/`（個人用）またはプロジェクトの `.claude/skills/`。
+- いずれも `SKILL.md` 冒頭の frontmatter（name / description）が登録情報で、呼び出し名はフォルダ名と同じです。
+- 素材パック用スクリプトは Python 3 と Pillow が必要です：`pip install -r skills/store_listing_pack/scripts/requirements.txt`
 
 ## 使い方
 
@@ -53,11 +63,20 @@
 
 ## 状態
 
-- 現在の版は 0.2.0 です。構成と連携ルールは検証済みで、審査準備と素材パックは実案件で回り始めていますが、提出完了まで通した案件はまだありません。実走で詰まった点はスキルへ還元します。
-- ストア要件の数字は変わる前提です。references 内の数字は作成時点の目安であり、案件ごとに公式ドキュメントで再確認すること自体がスキルのルールになっています。
+- 現在の版は 0.3.0 です。`tests/` の自動テスト（スクリプトの動作、秘密情報の検出、SKILL.md の体裁とリンク、環境依存表記の混入防止）を CI で回しています。実行：`python -m unittest discover -s tests`
+- 実案件で提出完了まで通したものはまだありません。実走で詰まった点はスキルへ還元します。
+- ストア要件の数字は変わる前提です。references 内の数字は作成時点の目安（確認日が無いものは未再確認）で、案件ごとに公式ドキュメントで再確認することがスキルのルールです。
+
+## 拒審パターンデータについて
+
+`store_rejection_checklist` が参照する外部データの出典は、App Store Compliance Playbook（作者：Mirza Iqbal、[mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance)）です。
+
+- 出典元のデータは独自のライセンス条件の下にあり、再配布は認められていないと理解しています。そのため、このリポジトリにはデータ本体、出典元の文書、出典元のスキル本文を含めていません（リンクと帰属表示のみ）。
+- 使う場合は、利用者自身が出典元のライセンス条件を確認したうえで、自分の環境にだけ取得してください。取得したデータをこのリポジトリや他の公開場所へ転載しないでください。
+- データが無くても、`store_rejection_checklist` は「データ無しモード」（一般の観点と `store_review_readiness` のパターン集）で使えます。
 
 ## ライセンス
 
 MIT License
 
-なお `store_rejection_checklist`（公開版）は本リポジトリの作成者が独自に書いた手順のみで構成しており、MIT の対象に含まれます。手順の中で参照する外部のパターンデータはこのリポジトリに含まれておらず、その扱いは出典元それぞれのライセンスに従います。
+`store_rejection_checklist` の手順本文は本リポジトリの作成者が独自に書いたもので、MIT の対象です。外部のパターンデータはこのリポジトリに含まれず、その扱いは出典元のライセンスに従います。
