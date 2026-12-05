@@ -37,7 +37,7 @@ FILES = {
     "06_review/review-notes.md": "# 審査用メモ\n\nログイン手順、主要導線、特殊条件を書く。パスワードは書かない。\n",
     "06_review/demo-account.ref.md": "# デモアカウント参照\n\n保管場所（Secure Vault / 1Password 等）だけを書く。値は書かない。\n",
     "07_submission/pack-status.md": "# パック状態\n\n- 揃ったもの:\n- 不足:\n- 未確認:\n- 提出に使ってはいけない素材:\n",
-    "07_submission/store-checklist.md": "# ストア別提出チェック\n\nstore_submission_ops が更新する。\n",
+    "07_submission/store-checklist.md": "# ストア別提出チェック\n\nstore-submission-workflow-skill が更新する。\n",
 }
 
 
