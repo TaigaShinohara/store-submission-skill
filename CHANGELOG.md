@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 追加（公開中アプリの更新）
+- `store-review-readiness-skill/references/published-app-update.md` を追加。前の版から引き継がれる値、前回の公開後に増えた申告、公開版との権限・保存形式の差分、削除せずに行う上書き更新の確認、本人への確認を最初に1回でまとめることを扱う。
+- `store-review-readiness-skill` の説明に更新の依頼を加え、配信台帳ツールの更新の入口（例：StoreGate の `update`）から始めるよう案内した。`store-submission-workflow-skill` から同じ点検を参照する。
+
 ### 変更（スキル名の統一）
 - スキル名の規則を「単語の区切りは `-`、末尾は `-skill`、名前から用途が分かること」に統一した。`name`・ディレクトリ名・参照を次のとおり改名。
   - `store_listing_pack` → `store-listing-assets-skill`
